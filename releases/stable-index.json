@@ -2,8 +2,19 @@
   "format": 1,
   "product": "ccvv-ailab",
   "channel": "stable",
-  "generatedAt": 1796550000,
+  "generatedAt": 1796573435,
   "releases": [
+    {
+      "channel": "stable",
+      "version": "0.4.0-alpha.3",
+      "sequence": 4,
+      "fromSequence": 3,
+      "issuedAt": 1796570998,
+      "expiresAt": 1797780598,
+      "keyId": "ccvv-release-1",
+      "payloadSha256": "4224fc097c096006e5ede67e12e02e8b8a514183d581fcf6ab0111ee5149361b",
+      "path": "releases/stable/4/4224fc097c096006e5ede67e12e02e8b8a514183d581fcf6ab0111ee5149361b.json"
+    },
     {
       "channel": "stable",
       "version": "0.4.0-alpha.1",
