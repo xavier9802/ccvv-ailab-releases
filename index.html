@@ -4,64 +4,128 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a56">
+  <meta name="description" content="CCVV AILAB 签名发行清单与版本更新通道。">
   <title>CCVV AILAB · 版本发行中心</title>
   <style>
-    :root{color-scheme:light;--blue:#1677ff;--navy:#102a56;--muted:#64748b;--line:#dbe7f6}
+    :root{color-scheme:light;--blue:#1677ff;--navy:#102a56;--muted:#64748b;--line:#dbe7f6;--surface:#f5f9ff}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:#f0f6ff;color:#1f2d3d;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
-    main{width:min(100%,860px);padding:clamp(24px,5vw,48px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #102a5610}
-    .eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--blue)}
+    body{margin:0;min-height:100vh;background:linear-gradient(145deg,#eaf3ff,#f7faff 48%,#eef5ff);color:#1f2d3d;font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 18px}
+    main{width:min(100%,980px);margin:0 auto;padding:clamp(22px,5vw,48px);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 60px #102a5610}
+    .eyebrow{font-size:12px;letter-spacing:.16em;font-weight:750;color:var(--blue)}
     h1{margin:12px 0;color:var(--navy);font-size:clamp(32px,6vw,48px);line-height:1.15}
-    h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
+    h2{margin:0;color:var(--navy);font-size:20px}
+    h3{margin:14px 0 2px;color:var(--navy);font-size:23px}
     p{color:var(--muted);margin:8px 0}
-    code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f5fb;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#0f3f7a;word-break:break-all}
-    .notice{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f8fbff}
-    .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px;font-size:14px;color:var(--muted)}
-    .row b{color:#1f2d3d;font-weight:600}
-    .pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8f7ee;color:#0a7a44;font-size:12px;font-weight:700}
-    .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-    a{display:inline-flex;padding:11px 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:650}
+    code{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f5fb;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#0f3f7a;word-break:break-all}
+    .intro{max-width:760px}
+    .status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 12px;border-radius:999px;background:#e8f7ee;color:#0a7a44;font-size:12px;font-weight:750}
+    .status i{width:7px;height:7px;border-radius:50%;background:#16a36a}
+    .channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+    .card{min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#fff,var(--surface))}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .channel{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+    .pill{padding:3px 9px;border-radius:999px;background:#e8f7ee;color:#0a7a44;font-size:11px;font-weight:750}
+    .empty{background:#f1f5f9;color:#64748b}
+    .meta{display:grid;gap:4px;margin-top:12px;font-size:13px;color:var(--muted)}
+    .meta b{color:#24364d;font-weight:650}
+    .components{display:grid;gap:5px;margin-top:12px}
+    .component{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+    .component code{max-width:68%;text-align:right}
+    .notes{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#51647d;overflow-wrap:anywhere}
+    .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    a{display:inline-flex;padding:9px 13px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;font-size:13px}
     a.secondary{background:#eff6ff;color:#125fc9}
+    .notice{margin-top:26px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#f8fbff}
     footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    @media(max-width:760px){.channels{grid-template-columns:1fr}.card{padding:18px}}
   </style>
 </head>
 <body>
   <main>
     <div class="eyebrow">CCVV AILAB / RELEASE CENTER</div>
     <h1>版本发行中心</h1>
-    <p>这里只分发经项目所有者审核、由离线 Ed25519 密钥签名的 CCVV AILAB 发行清单。客户端会校验签名、密钥标识、通道、镜像仓库白名单与精确 digest。</p>
+    <p class="intro">这里展示由项目发行流程生成的版本清单。客户端更新代理会独立验证 Ed25519 签名、密钥标识、更新通道、来源序号、镜像仓库白名单与精确 digest；本页面仅展示清单元数据，不代替客户端签名验证。</p>
+    <div class="status"><i></i><span id="overall">正在读取在线发行清单…</span></div>
+
+    <section class="channels" id="channels" aria-live="polite"></section>
 
     <section class="notice">
-      <div class="pill">STABLE · 已签名</div>
-      <h2 style="margin-top:10px">0.4.0-alpha.1</h2>
-      <div class="row">
-        <span>序号 <b>3</b></span>
-        <span>来源序号 <b>1</b></span>
-        <span>通道 <b>stable</b></span>
-        <span>密钥 <b>ccvv-release-1</b></span>
-        <span>签发 <b>2026-12-06</b></span>
-        <span>有效期 <b>14 天</b></span>
-      </div>
-      <div class="row">
-        <span>Core <code>ccvv-ailab-core@sha256:1adb5811…5abd0</code></span>
-      </div>
-      <div class="row">
-        <span>Worker <code>ccvv-ailab-worker@sha256:6f97c93a…d21e1</code></span>
-      </div>
-      <p style="margin-top:12px">无数据库迁移；回滚兼容性已声明并在生产机实测回滚通过。源码提交 <code>37d2d683</code>，构建运行 <code>47611262493-1</code>。</p>
+      <h2>更新地址说明</h2>
+      <p>客户端可使用通道最新清单，或按当前安装序号获取对应升级路径。每次发布都会保留不可变历史归档，序号只递增，不通过重置序号实现回滚。</p>
+      <p><b>稳定通道：</b> <code>/stable.json</code> · 来源路由示例 <code>/stable/from-3.json</code></p>
+      <p><b>Beta 通道：</b> <code>/beta.json</code> · <b>Nightly 通道：</b> <code>/nightly.json</code></p>
     </section>
-
-    <p><b>更新地址</b>：稳定通道清单为 <code>/stable.json</code>；按来源分发时为 <code>/stable/from-&lt;当前序号&gt;.json</code>。两者内容一致，均为不可变签名封装。</p>
 
     <div class="links">
       <a href="./stable.json">stable.json</a>
-      <a class="secondary" href="./stable/from-1.json">stable/from-1.json</a>
+      <a class="secondary" href="./beta.json">beta.json</a>
+      <a class="secondary" href="./nightly.json">nightly.json</a>
       <a class="secondary" href="https://github.com/xavier9802/ccvv-ailab-releases">发行仓库</a>
     </div>
 
     <footer>
-      镜像位于私有 GHCR：<code>ghcr.io/xavier9802/ccvv-ailab-core</code>、<code>ghcr.io/xavier9802/ccvv-ailab-worker</code>。私有镜像需具备只读包权限的凭证。公开发行合规状态：<b>NOT_CLEARED</b>（许可清单已完成逐条复核但未经法务确认）。
+      镜像位于私有 GHCR：<code>ghcr.io/xavier9802/ccvv-ailab-core</code>、<code>ghcr.io/xavier9802/ccvv-ailab-worker</code>。私有镜像需具备只读包权限的凭证。公开发行清单仅包含签名元数据，不包含源码、构建候选包、SBOM、密钥、令牌、备份或客户数据。公开发行合规状态：<b>NOT_CLEARED</b>。
     </footer>
   </main>
+  <script>
+    const channels=[
+      {id:'stable',label:'STABLE',description:'稳定更新源'},
+      {id:'beta',label:'BETA',description:'公开测试更新源'},
+      {id:'nightly',label:'NIGHTLY',description:'内部预览更新源'}
+    ];
+    const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+    function decodePayload(envelope){
+      if(!envelope||typeof envelope.payload!=='string')throw new Error('签名清单结构无效');
+      const binary=atob(envelope.payload),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+    function addMeta(parent,label,value){
+      const row=el('div','');row.append(el('span','',label));row.append(el('b','',String(value)));parent.append(row);
+    }
+    async function renderChannel(channel){
+      const card=el('article','card');
+      const head=el('div','card-head');head.append(el('span','channel',channel.label));card.append(head);
+      try{
+        const response=await fetch('./'+channel.id+'.json',{cache:'no-store'});
+        if(response.status===404){head.append(el('span','pill empty','尚未发布'));card.append(el('h3','',channel.description));card.append(el('p','','该通道当前没有可用发行清单。'));return card;}
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        const envelope=await response.json(),manifest=decodePayload(envelope);
+        if(manifest.channel!==channel.id||manifest.product!=='ccvv-ailab')throw new Error('通道或产品标识不匹配');
+        head.append(el('span','pill','有可用版本'));
+        card.append(el('h3','',manifest.version||'未知版本'));
+        const meta=el('div','meta');
+        addMeta(meta,'发行序号',manifest.sequence);
+        addMeta(meta,'来源序号',manifest.fromSequence);
+        addMeta(meta,'签名密钥',envelope.keyId||'未知');
+        addMeta(meta,'签发时间',new Date(manifest.issuedAt*1000).toLocaleString('zh-CN',{hour12:false}));
+        addMeta(meta,'有效期至',new Date(manifest.expiresAt*1000).toLocaleString('zh-CN',{hour12:false}));
+        card.append(meta);
+        const components=el('div','components');
+        for(const [name,ref] of Object.entries(manifest.components||{})){
+          const row=el('div','component');row.append(el('span','',name.toUpperCase()));
+          const digest=typeof ref==='string'&&ref.includes('@sha256:')?ref.split('@sha256:')[1]:'未提供';
+          row.append(el('code','',digest));components.append(row);
+        }
+        card.append(components);
+        if(manifest.notes)card.append(el('div','notes',manifest.notes));
+        const links=el('div','links');
+        const latest=el('a','secondary','最新清单');latest.href='./'+channel.id+'.json';links.append(latest);
+        const source=el('a','secondary','来源升级路由');source.href='./'+channel.id+'/from-'+manifest.fromSequence+'.json';links.append(source);
+        card.append(links);
+      }catch(error){
+        head.append(el('span','pill empty','读取失败'));
+        card.append(el('h3','',channel.description));
+        card.append(el('p','',String(error.message||error)));
+      }
+      return card;
+    }
+    (async()=>{
+      const root=document.getElementById('channels');
+      const cards=await Promise.all(channels.map(renderChannel));
+      cards.forEach(card=>root.append(card));
+      const available=cards.filter(card=>card.querySelector('.pill')?.textContent==='有可用版本').length;
+      document.getElementById('overall').textContent=available+' 个更新通道有可用发行清单';
+    })();
+  </script>
 </body>
 </html>

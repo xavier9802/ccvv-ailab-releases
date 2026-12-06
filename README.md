@@ -1,20 +1,19 @@
 # CCVV AILAB Release Center
 
-This repository is reserved for the **public release feed only**.
+This repository is reserved for the **public signed release feed only**.
 
 It must never contain platform source code, private candidate artifacts, build logs, SBOMs containing private metadata, secrets, signing keys, tokens, backups, database exports, or customer data.
 
 ## Publishing source
 
-GitHub Pages is intended to publish from the `main` branch and repository root. Keep `.nojekyll` in place. Protect `main` and publish only reviewed, signed release manifests through an authorized pull request.
+GitHub Pages publishes from the `main` branch and repository root. Keep `.nojekyll` and `.ccvv-release-site` in place. Protect `main`; the automated Release System V2.0 creates a PR containing a verified signed envelope, its source-specific update route and immutable history archive.
 
 ## Public files
 
-- `index.html`: release center landing page.
-- `stable.json`: latest signed stable release envelope (created only after a real release is signed).
-- `stable/from-<sequence>.json`: signed update path for a supported source sequence.
-- `releases/stable/<sequence>/<payload-sha256>.json`: immutable signed release history.
-- `beta.json` and beta paths: only when the beta channel is explicitly enabled.
+- `index.html`: dynamic release-center landing page. It reads available channel manifests at runtime.
+- `stable.json`, `beta.json`, `nightly.json`: latest signed channel envelopes (a missing channel returns 404).
+- `<channel>/from-<sequence>.json`: signed update path for a supported installed source sequence.
+- `releases/<channel>/<sequence>/<payload-sha256>.json`: immutable signed release history.
 
 A missing channel or source path should return HTTP 404. Do not publish placeholder manifests that could be mistaken for valid releases.
 
@@ -22,8 +21,8 @@ A missing channel or source path should return HTTP 404. Do not publish placehol
 
 `https://xavier9802.github.io/ccvv-ailab-releases/`
 
-The URL is not active until repository visibility and GitHub Pages settings are configured.
+Enable GitHub Pages using **Deploy from a branch → main → root**.
 
 ## Security
 
-Release signatures are verified by the server-side Update Agent against a preconfigured trusted public key and approved OCI repository allowlist. The private signing key stays offline. The public feed is not an authorization mechanism by itself; it is only a transport for signed metadata.
+Release signatures are verified by the server-side Update Agent against a preconfigured trusted public key and approved OCI repository allowlist. The isolated signer keeps the Ed25519 private key outside GitHub Actions and the public repository. The public feed is not an authorization mechanism by itself; it is only a transport for signed metadata.
