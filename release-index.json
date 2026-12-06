@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "product": "ccvv-ailab",
+  "generatedAt": 1796559283,
+  "channels": {
+    "stable": {
+      "latest": {
+        "channel": "stable",
+        "version": "0.4.0-alpha.1",
+        "sequence": 3,
+        "fromSequence": 1,
+        "issuedAt": 1796533831,
+        "expiresAt": 1797743431,
+        "keyId": "ccvv-release-1",
+        "payloadSha256": "7c2e584b104bc24694a81f00878e452d22582709bf262d9e8435db4b8612ce0c",
+        "archivePath": "releases/stable/3/7c2e584b104bc24694a81f00878e452d22582709bf262d9e8435db4b8612ce0c.json",
+        "latestPath": "stable.json",
+        "routePath": "stable/from-1.json",
+        "notes": "Runtime identity 0.4.0-alpha.1 (commit 37d2d683, GitHub Actions run 47611262493-1). Supersedes rehearsal sequence 2 after verified rollback; no database migrations; program rollback verified on 2026-12-06.",
+        "components": {
+          "core": "ghcr.io/xavier9802/ccvv-ailab-core@sha256:1adb5811f3d1510df426bcd7f4d430d48830752a17393b26ac6326ec4125abd0",
+          "worker": "ghcr.io/xavier9802/ccvv-ailab-worker@sha256:6f97c93a15b099aed8043ab3f8faac5ce038860f033fa885ea7e615f4a9d21e1"
+        }
+      },
+      "releaseCount": 1
+    },
+    "beta": {
+      "latest": null,
+      "releaseCount": 0
+    },
+    "nightly": {
+      "latest": null,
+      "releaseCount": 0
+    }
+  },
+  "releases": [
+    {
+      "channel": "stable",
+      "version": "0.4.0-alpha.1",
+      "sequence": 3,
+      "fromSequence": 1,
+      "issuedAt": 1796533831,
+      "expiresAt": 1797743431,
+      "keyId": "ccvv-release-1",
+      "payloadSha256": "7c2e584b104bc24694a81f00878e452d22582709bf262d9e8435db4b8612ce0c",
+      "archivePath": "releases/stable/3/7c2e584b104bc24694a81f00878e452d22582709bf262d9e8435db4b8612ce0c.json",
+      "notes": "Runtime identity 0.4.0-alpha.1 (commit 37d2d683, GitHub Actions run 47611262493-1). Supersedes rehearsal sequence 2 after verified rollback; no database migrations; program rollback verified on 2026-12-06.",
+      "components": {
+        "core": "ghcr.io/xavier9802/ccvv-ailab-core@sha256:1adb5811f3d1510df426bcd7f4d430d48830752a17393b26ac6326ec4125abd0",
+        "worker": "ghcr.io/xavier9802/ccvv-ailab-worker@sha256:6f97c93a15b099aed8043ab3f8faac5ce038860f033fa885ea7e615f4a9d21e1"
+      }
+    }
+  ]
+}
