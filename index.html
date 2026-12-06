@@ -48,11 +48,12 @@
     <div class="status"><i></i><span id="overall">正在读取在线发行清单…</span></div>
 
     <section class="channels" id="channels" aria-live="polite"></section>
+    <section class="notice" id="history"><h2>发行历史</h2><p>按更新通道展示已发布的签名版本与来源升级路径。</p><div id="history-list" class="meta">正在读取发行历史…</div></section>
 
     <section class="notice">
       <h2>更新地址说明</h2>
       <p>客户端可使用通道最新清单，或按当前安装序号获取对应升级路径。每次发布都会保留不可变历史归档，序号只递增，不通过重置序号实现回滚。</p>
-      <p><b>稳定通道：</b> <code>/stable.json</code> · 来源路由示例 <code>/stable/from-3.json</code></p>
+      <p><b>稳定通道：</b> <code>/stable.json</code> · 来源升级路由由每个版本的来源序号生成。</p>
       <p><b>Beta 通道：</b> <code>/beta.json</code> · <b>Nightly 通道：</b> <code>/nightly.json</code></p>
     </section>
 
@@ -64,7 +65,7 @@
     </div>
 
     <footer>
-      镜像位于私有 GHCR：<code>ghcr.io/xavier9802/ccvv-ailab-core</code>、<code>ghcr.io/xavier9802/ccvv-ailab-worker</code>。私有镜像需具备只读包权限的凭证。公开发行清单仅包含签名元数据，不包含源码、构建候选包、SBOM、密钥、令牌、备份或客户数据。公开发行合规状态：<b>NOT_CLEARED</b>。
+      镜像位于私有 GHCR：<code>ghcr.io/xavier9802/ccvv-ailab-core</code>、<code>ghcr.io/xavier9802/ccvv-ailab-worker</code>。私有镜像需具备只读包权限的凭证。公开发行清单仅包含签名元数据，不包含源码、构建候选包、SBOM、密钥、令牌、备份或客户数据。发行中心只展示已发布清单及其元数据；实际升级前仍由客户端 Update Agent 验证签名、有效期、序号和镜像摘要。
     </footer>
   </main>
   <script>
@@ -119,12 +120,33 @@
       }
       return card;
     }
+    async function renderHistory(){
+      const root=document.getElementById('history-list');
+      const rows=[];
+      for(const channel of channels){
+        try{
+          const response=await fetch('./releases/'+channel.id+'-index.json',{cache:'no-store'});
+          if(response.status===404)continue;
+          if(!response.ok)throw new Error('HTTP '+response.status);
+          const index=await response.json();
+          if(index.product!=='ccvv-ailab'||index.channel!==channel.id||!Array.isArray(index.releases))throw new Error('发行历史索引结构无效');
+          for(const release of index.releases){
+            const row=el('div','component');
+            const label=el('span','',channel.label+' · '+release.version+' · #'+release.sequence+'（来源 '+release.fromSequence+'）');
+            const link=el('a','secondary','查看签名归档');link.href='./'+release.path;
+            row.append(label,link);rows.push(row);
+          }
+        }catch(error){const row=el('p','',''+channel.label+' 历史读取失败：'+(error.message||error));rows.push(row);}
+      }
+      root.replaceChildren(...(rows.length?rows:[el('p','','暂未发布历史索引。')]));
+    }
     (async()=>{
       const root=document.getElementById('channels');
       const cards=await Promise.all(channels.map(renderChannel));
       cards.forEach(card=>root.append(card));
       const available=cards.filter(card=>card.querySelector('.pill')?.textContent==='有可用版本').length;
       document.getElementById('overall').textContent=available+' 个更新通道有可用发行清单';
+      await renderHistory();
     })();
   </script>
 </body>
