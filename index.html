@@ -3,37 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1677ff">
-  <title>CCVV AILAB · Release Center</title>
+  <meta name="theme-color" content="#102a56">
+  <title>CCVV AILAB · 版本发行中心</title>
   <style>
     :root{color-scheme:light;--blue:#1677ff;--navy:#102a56;--muted:#64748b;--line:#dbe7f6}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:#f0f6ff;color:#1f2d3d;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
-    main{width:min(100%,760px);padding:clamp(24px,5vw,48px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #102a5610}
+    main{width:min(100%,860px);padding:clamp(24px,5vw,48px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #102a5610}
     .eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--blue)}
     h1{margin:12px 0;color:var(--navy);font-size:clamp(32px,6vw,48px);line-height:1.15}
-    p{color:var(--muted)}
-    .notice{margin:28px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#f8fbff}
-    .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
+    p{color:var(--muted);margin:8px 0}
+    code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f5fb;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#0f3f7a;word-break:break-all}
+    .notice{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f8fbff}
+    .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px;font-size:14px;color:var(--muted)}
+    .row b{color:#1f2d3d;font-weight:600}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8f7ee;color:#0a7a44;font-size:12px;font-weight:700}
+    .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
     a{display:inline-flex;padding:11px 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:650}
     a.secondary{background:#eff6ff;color:#125fc9}
-    footer{margin-top:30px;font-size:12px;color:var(--muted)}
+    footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
   </style>
 </head>
 <body>
   <main>
     <div class="eyebrow">CCVV AILAB / RELEASE CENTER</div>
     <h1>版本发行中心</h1>
-    <p>这里仅分发经项目所有者审核并完成数字签名的 CCVV AILAB 发行清单。</p>
+    <p>这里只分发经项目所有者审核、由离线 Ed25519 密钥签名的 CCVV AILAB 发行清单。客户端会校验签名、密钥标识、通道、镜像仓库白名单与精确 digest。</p>
+
     <section class="notice">
-      <strong>发行服务尚未初始化</strong>
-      <p>当前尚无正式签名版本。稳定版和测试版清单将在完成构建、验收及离线签名后发布。</p>
+      <div class="pill">STABLE · 已签名</div>
+      <h2 style="margin-top:10px">0.4.0-alpha.1</h2>
+      <div class="row">
+        <span>序号 <b>3</b></span>
+        <span>来源序号 <b>1</b></span>
+        <span>通道 <b>stable</b></span>
+        <span>密钥 <b>ccvv-release-1</b></span>
+        <span>签发 <b>2026-12-06</b></span>
+        <span>有效期 <b>14 天</b></span>
+      </div>
+      <div class="row">
+        <span>Core <code>ccvv-ailab-core@sha256:1adb5811…5abd0</code></span>
+      </div>
+      <div class="row">
+        <span>Worker <code>ccvv-ailab-worker@sha256:6f97c93a…d21e1</code></span>
+      </div>
+      <p style="margin-top:12px">无数据库迁移；回滚兼容性已声明并在生产机实测回滚通过。源码提交 <code>37d2d683</code>，构建运行 <code>47611262493-1</code>。</p>
     </section>
+
+    <p><b>更新地址</b>：稳定通道清单为 <code>/stable.json</code>；按来源分发时为 <code>/stable/from-&lt;当前序号&gt;.json</code>。两者内容一致，均为不可变签名封装。</p>
+
     <div class="links">
-      <a href="stable.json">Stable 发行清单</a>
-      <a class="secondary" href="CHANGELOG.md">版本更新日志</a>
+      <a href="./stable.json">stable.json</a>
+      <a class="secondary" href="./stable/from-1.json">stable/from-1.json</a>
+      <a class="secondary" href="https://github.com/xavier9802/ccvv-ailab-releases">发行仓库</a>
     </div>
-    <footer>源代码、私有镜像、签名密钥、构建证据、备份及客户数据均不在本站公开。</footer>
+
+    <footer>
+      镜像位于私有 GHCR：<code>ghcr.io/xavier9802/ccvv-ailab-core</code>、<code>ghcr.io/xavier9802/ccvv-ailab-worker</code>。私有镜像需具备只读包权限的凭证。公开发行合规状态：<b>NOT_CLEARED</b>（许可清单已完成逐条复核但未经法务确认）。
+    </footer>
   </main>
 </body>
 </html>
