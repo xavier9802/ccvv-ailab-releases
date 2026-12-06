@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1677ff">
+  <title>CCVV AILAB · Release Center</title>
+  <style>
+    :root{color-scheme:light;--blue:#1677ff;--navy:#102a56;--muted:#64748b;--line:#dbe7f6}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f0f6ff;color:#1f2d3d;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,760px);padding:clamp(24px,5vw,48px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #102a5610}
+    .eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--blue)}
+    h1{margin:12px 0;color:var(--navy);font-size:clamp(32px,6vw,48px);line-height:1.15}
+    p{color:var(--muted)}
+    .notice{margin:28px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#f8fbff}
+    .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    a{display:inline-flex;padding:11px 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:650}
+    a.secondary{background:#eff6ff;color:#125fc9}
+    footer{margin-top:30px;font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">CCVV AILAB / RELEASE CENTER</div>
+    <h1>版本发行中心</h1>
+    <p>这里仅分发经项目所有者审核并完成数字签名的 CCVV AILAB 发行清单。</p>
+    <section class="notice">
+      <strong>发行服务尚未初始化</strong>
+      <p>当前尚无正式签名版本。稳定版和测试版清单将在完成构建、验收及离线签名后发布。</p>
+    </section>
+    <div class="links">
+      <a href="stable.json">Stable 发行清单</a>
+      <a class="secondary" href="CHANGELOG.md">版本更新日志</a>
+    </div>
+    <footer>源代码、私有镜像、签名密钥、构建证据、备份及客户数据均不在本站公开。</footer>
+  </main>
+</body>
+</html>
